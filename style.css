@@ -1,0 +1,328 @@
+:root {
+    --bg-deep: #071410;
+    --bg-mid: #0d2b21;
+    --gold: #d4b26a;
+    --gold-bright: #f0d9a6;
+    --gold-dim: rgba(212, 178, 106, 0.35);
+    --text: #e9e4d8;
+    --text-dim: #b8b0a0;
+    --card: rgba(255, 255, 255, 0.04);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', 'Segoe UI', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 178, 106, 0.10), transparent),
+        linear-gradient(175deg, var(--bg-mid) 0%, var(--bg-deep) 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+#musicToggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 5;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-dim);
+    background: rgba(7, 20, 16, 0.65);
+    backdrop-filter: blur(6px);
+    color: var(--gold-bright);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+#musicToggle:hover {
+    border-color: var(--gold);
+    background: rgba(212, 178, 106, 0.12);
+}
+
+canvas#snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.lights {
+    display: flex;
+    justify-content: center;
+    padding: 22px 15px 0;
+    gap: 22px;
+}
+
+.lights span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    animation: twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.lights span:nth-child(3n+1) { background: #c96f5e; box-shadow: 0 0 8px rgba(201, 111, 94, 0.7); }
+.lights span:nth-child(3n+2) { background: var(--gold); box-shadow: 0 0 8px rgba(212, 178, 106, 0.7); }
+.lights span:nth-child(3n)   { background: #7a9e7e; box-shadow: 0 0 8px rgba(122, 158, 126, 0.7); }
+.lights span:nth-child(even) { animation-delay: 1.4s; }
+
+@keyframes twinkle {
+    from { opacity: 0.25; }
+    to   { opacity: 0.95; }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 34px auto 90px;
+    padding: 56px 60px;
+    background: var(--card);
+    border: 1px solid rgba(212, 178, 106, 0.22);
+    border-radius: 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+header {
+    text-align: center;
+}
+
+.overline {
+    margin: 0 0 14px;
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 3.2em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 22px 0 6px;
+}
+
+.ornament .line {
+    width: 70px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim));
+}
+
+.ornament .line:last-child {
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+}
+
+.ornament .diamond {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+#countdown {
+    text-align: center;
+    margin: 30px 0 6px;
+    color: var(--gold-bright);
+}
+
+#countdown .units {
+    display: inline-flex;
+    gap: 28px;
+    justify-content: center;
+}
+
+#countdown .unit {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 74px;
+    padding: 14px 10px;
+    border: 1px solid var(--gold-dim);
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+#countdown .unit .value {
+    font-family: var(--serif);
+    font-size: 2em;
+    font-weight: 600;
+    line-height: 1;
+}
+
+#countdown .unit .label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+#countdown .tonight {
+    font-family: var(--serif);
+    font-size: 1.6em;
+    font-style: italic;
+}
+
+.intro {
+    max-width: 54ch;
+    margin: 26px auto 0;
+    text-align: center;
+    line-height: 1.8;
+    color: var(--text-dim);
+}
+
+section {
+    margin-top: 52px;
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-family: var(--serif);
+    font-size: 1.7em;
+    font-weight: 600;
+    color: var(--gold-bright);
+    border-bottom: 1px solid rgba(212, 178, 106, 0.18);
+    padding-bottom: 12px;
+}
+
+h2 .date {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.42em;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 6px;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 13px;
+    line-height: 1.75;
+}
+
+li::before {
+    content: "◆";
+    position: absolute;
+    left: 2px;
+    top: 1px;
+    font-size: 0.55em;
+    color: var(--gold);
+}
+
+strong {
+    font-weight: 500;
+    color: var(--gold-bright);
+}
+
+.price {
+    margin: 22px 0;
+    font-size: 1.05em;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+}
+
+.price span {
+    font-family: var(--serif);
+    font-size: 1.9em;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-right: 8px;
+}
+
+.alert {
+    margin: 26px 0 0;
+    padding: 16px 20px;
+    border-left: 2px solid var(--gold);
+    background: rgba(212, 178, 106, 0.07);
+    border-radius: 0 3px 3px 0;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.alert strong {
+    color: var(--gold-bright);
+}
+
+.links {
+    margin: 0 0 14px;
+}
+
+a {
+    color: var(--gold-bright);
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 2px;
+    transition: border-color 0.3s, color 0.3s;
+}
+
+a:hover {
+    color: #fff;
+    border-color: var(--gold-bright);
+}
+
+footer {
+    margin-top: 64px;
+    text-align: center;
+    line-height: 1.8;
+    color: var(--text-dim);
+}
+
+footer .ornament {
+    margin-bottom: 20px;
+}
+
+footer strong {
+    color: var(--gold-bright);
+    font-weight: 500;
+}
+
+.signature {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.25em;
+    color: var(--gold-bright);
+    margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lights span {
+        animation: none;
+        opacity: 0.7;
+    }
+}
