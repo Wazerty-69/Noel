@@ -1,0 +1,85 @@
+/* ============================
+   Responsive – Mobile first
+   ============================ */
+
+@media (max-width: 768px) {
+
+    .container {
+        margin: 20px 12px 60px;
+        padding: 36px 26px;
+    }
+
+    h1 {
+        font-size: 2.3em;
+        line-height: 1.15;
+    }
+
+    h2 {
+        font-size: 1.4em;
+    }
+
+    #countdown .units {
+        gap: 14px;
+    }
+
+    #countdown .unit {
+        min-width: 62px;
+        padding: 10px 8px;
+    }
+
+    #countdown .unit .value {
+        font-size: 1.6em;
+    }
+
+    #musicToggle {
+        top: 12px;
+        right: 12px;
+        padding: 7px 13px;
+        font-size: 0.72rem;
+    }
+
+    .intro {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.9em;
+    }
+
+    h2 .date {
+        font-size: 0.5em;
+        letter-spacing: 0.12em;
+    }
+
+    #countdown .units {
+        gap: 9px;
+    }
+
+    #countdown .unit {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .lights {
+        gap: 14px;
+        padding: 16px 10px 0;
+    }
+
+    .lights span {
+        width: 6px;
+        height: 6px;
+    }
+
+    #musicToggle {
+        font-size: 0.65rem;
+        padding: 6px 11px;
+    }
+
+    .container {
+        margin: 14px 8px 50px;
+        padding: 30px 20px;
+    }
+}

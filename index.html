@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Noël à l'Arbresle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" aria-label="Activer ou couper la musique">♪ Musique</button>
+
+<canvas id="snow"></canvas>
+
+<div class="lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+
+    <header>
+        <p class="overline">L'Arbresle · Décembre 2026</p>
+        <h1>Noël à l'Arbresle</h1>
+        <div class="ornament" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+        </div>
+    </header>
+
+    <div id="countdown" aria-live="polite"></div>
+
+    <p class="intro">
+        Noël approche et il est temps de préparer ensemble les repas du
+        réveillon et du jour de Noël. Vous êtes tous attendus pour partager
+        ces instants chaleureux à l'Arbresle.
+    </p>
+
+    <section>
+        <h2>Réveillon <span class="date">— jeudi 24 décembre 2026, 19 h</span></h2>
+        <ul>
+            <li><strong>Tajine Hallou</strong> — agneau ou poulet aux pruneaux,
+            amandes grillées, sésame, semoule sucrée à la cannelle.</li>
+            <li><strong>Tajine poulet citron</strong> — poulet, pommes de terre,
+            citrons confits, olives.</li>
+            <li><strong>Dessert</strong> — glace.</li>
+        </ul>
+        <p class="price"><span>13 €</span> par personne</p>
+        <p class="alert">
+            <strong>Dates à retenir :</strong> merci de faire votre choix
+            <strong>avant le dimanche 20 décembre</strong> ; la commande sera
+            passée <strong>le lundi 21 décembre au soir, dernier délai</strong>.
+        </p>
+    </section>
+
+    <section>
+        <h2>Jour de Noël <span class="date">— vendredi 25 décembre 2026</span></h2>
+        <ul>
+            <li>Saumon fumé et chapon pris en charge par nous.</li>
+            <li>Huîtres prévues pour Michel M, Sandra, Prescilla et Antoine.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Un peu d'organisation</h2>
+        <p class="links">
+            <a href="https://insalyonfrance-my.sharepoint.com/:w:/g/personal/fmyot_insa-lyon_fr/IQCuRI7PqFOXSIpD9fKhLAv-AaHQh8ZQWBhwdVMkRVOcJHc?e=54HKjO">Consulter le menu</a>
+        </p>
+        <p class="links">
+            <a href="https://insalyonfrance-my.sharepoint.com/:x:/g/personal/fmyot_insa-lyon_fr/IQCBvO4V1pRNQpSjcmsf5foZAf1cQlvYbjgo5LsjKsqEVR4?e=mEIwaF" target="_blank">Accéder au fichier partagé d'organisation</a>
+        </p>
+    </section>
+
+    <footer>
+        <div class="ornament" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+        </div>
+        <p>
+            Rendez-vous le <strong>jeudi 24 décembre à 19 h</strong>,
+            près du sapin, à l'Arbresle.
+        </p>
+        <p class="signature">Bises à tous</p>
+    </footer>
+</div>
+
+<script src="snow.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
